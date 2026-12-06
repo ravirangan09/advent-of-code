@@ -1,0 +1,30 @@
+const FS = require("node:fs");
+
+const lines = FS.readFileSync("day04-input.txt", "utf-8");
+const data = lines
+  .split("\n")
+  .filter((s) => s.length)
+  .map((s) => s.split(""))
+  .flat();
+
+let count = 0;
+
+for (let split = 1; split <= data.length; split++) {
+  let ok = true;
+  for (let j = 0; j < split; j++) {
+    const v = data
+      .filter((d, index) => index % split == j && d != "?")
+      .filter((v, i, a) => a.indexOf(v) === i);
+    if (v.length > 1) {
+      ok = false;
+      break;
+    }
+  }
+  if (ok) {
+    count += split;
+    console.log("sp", split);
+    break;
+  }
+}
+
+console.log(count);
